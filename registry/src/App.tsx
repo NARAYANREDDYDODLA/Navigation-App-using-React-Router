@@ -1,4 +1,5 @@
-import SearchPage from "./pages/SearchPage"
+import SearchPage from "./pages/search/SearchPage"
+import { searchLoader } from "./pages/search/searchLoader"
 import HomePage from "./pages/HomePage"
 import DetailsPage from "./pages/DetailsPage"
 import Root from "./pages/Root"
@@ -19,21 +20,7 @@ const router = createBrowserRouter([
       {
         path: "/search",
         element: <SearchPage />,
-        loader: async ({ request }) => {
-          console.log(request)
-          const { searchParams } = new URL(request.url)
-          const term = searchParams.get('term')
-
-          if (!term) {
-            throw new Error('Search term must be provided')
-          }
-
-          const res = await fetch(`https://registry.npmjs.org/-/v1/search?text=${term}`)
-
-          const data = await res.json()
-
-          return data.objects
-        },
+        loader: searchLoader,
       },
       {
         path: "/packages/:name",
